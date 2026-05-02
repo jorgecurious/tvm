@@ -389,6 +389,9 @@ TVM_REGISTER_TARGET_KIND("opencl", kDLOpenCL)
 // https://developer.apple.com/documentation/metal/buffers/about_argument_buffers?language=objc
 // See also https://developer.apple.com/metal/Metal-Feature-Set-Tables.pdf
 TVM_REGISTER_TARGET_KIND("metal", kDLMetal)
+    .add_attr_option<ffi::String>("arch")
+    .add_attr_option<int64_t>("metal_version")
+    .add_attr_option<bool>("supports_simdgroup")
     .add_attr_option<int64_t>("max_num_threads", 256)
     .add_attr_option<int64_t>("max_threads_per_block", 256)
     .add_attr_option<int64_t>("max_shared_memory_per_block", 32768)
